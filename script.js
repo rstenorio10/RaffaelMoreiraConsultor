@@ -1,17 +1,44 @@
 // Dados de contato e atendimento comercial
 const EMAIL_CORPORATIVO = "rafael.moreira@dekacron.com.br";
-const ASSUNTO_EMAIL = "Contato Comercial - Projetos e Linha Dekacron";
-const CORPO_EMAIL = "Olá Rafael,\n\nVim pela sua página de apresentação e gostaria de conversar sobre projetos, equipamentos e soluções Dekacron.\n\nAtenciosamente,";
+const ASSUNTO_EMAIL = "Contato Comercial - Raffinox Representações e Linha Dekacron";
+const CORPO_EMAIL = "Olá Rafael,\n\nVim pela sua página de apresentação e gostaria de conversar sobre projetos, equipamentos e soluções Raffinox / Dekacron.\n\nAtenciosamente,";
 
 const WHATSAPP_CONTATO = "5511956405850";
 const WHATSAPP_EXIBICAO = "11 95640-5850";
-const MENSAGEM_WPP = "Olá! Vim pela página e gostaria de falar sobre projetos e atendimento comercial.";
+const MENSAGEM_WPP = "Olá! Vim pela página e gostaria de falar sobre projetos e atendimento comercial Raffinox.";
 
 const INSTAGRAM_HANDLE = "@raffinox_comercial";
 const INSTAGRAM_URL = "https://www.instagram.com/raffinox_comercial/";
 
 const FACEBOOK_LABEL = "Raffainox";
 const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61595897655266";
+
+// Logotipo enviada para apresentação inicial da página
+const LOGO_RAFFINOX_CONFIG = {
+  imagemSrc: "./img/logotipo_2.jfif",
+  tituloPrincipal: "RAFFINOX",
+  subtitulo: "REPRESENTAÇÕES"
+};
+
+// Segmentos interativos exibidos abaixo do círculo
+const SEGMENTOS_RAFFINOX = {
+  cozinhas: {
+    titulo: "Cozinhas Industriais",
+    texto: "Projetos completos, cocção, fornos combinados e fluxo operacional sob medida."
+  },
+  vitrines: {
+    titulo: "Vitrines & Estufas",
+    texto: "Expositores refrigerados, secos e estufas aquecidas para padarias, mercados e lanchonetes."
+  },
+  inox: {
+    titulo: "Inox & Cubas GN",
+    texto: "Bancadas, mesas, estantes e cubas gastronômicas em aço inoxidável de alta durabilidade."
+  },
+  dekacron: {
+    titulo: "Linha Dekacron",
+    texto: "Caixas plásticas, organizadores BPA Free, bandejas e cestos para alimentos e autoserviço."
+  }
+};
 
 // Imagem enviada com os 4 Organizadores (ORG-45, ORG-50, ORG-75 e ORG-80).
 const IMAGEM_CATALOGO_ORGANIZADORES = "./Captura de tela 2026-11-24 160739_2.png";
@@ -21,9 +48,17 @@ const INTERVALO_CARROSSEL_MS = 3000;
 
 const ORGANIZADORES_MODELOS = [
   {
-    id: "org-45",
+    id: "cuba-gn",
+    nome: "Cuba Gastronômica",
+    descricao: "Cuba gastronômica (padrão GN — Gastronorm) em aço inoxidável sem alças.",
+    imagemUrl: "./img/img-cuba.jpeg",
+    origem: IMAGEM_CATALOGO_ORGANIZADORES,
+    box: [0.04, 0.19, 0.38, 0.24]
+  },
+  {
+    id: "s-400",
     nome: "S-400",
-    descricao: "A Bandeja S-400 Laranja (linha Fast Food e Lanchonetes) em polipropileno (PP), mede 48×34 cm e vem em caixa master  .",
+    descricao: "A Bandeja S-400 Laranja (linha Fast Food e Lanchonetes) em polipropileno (PP), mede 48×34 cm e vem em caixa master.",
     imagemUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7YQUOhvEB5GmsHBz51E4PNwZHRBzOh5FbFx65nYKxPw&s",
     origem: IMAGEM_CATALOGO_ORGANIZADORES,
     box: [0.04, 0.19, 0.38, 0.24]
@@ -37,27 +72,10 @@ const ORGANIZADORES_MODELOS = [
     box: [0.51, 0.19, 0.41, 0.24]
   },
   {
-    id: "org-75",
-    nome: "S-1600",
-    descricao: "A Bandeja S-1600 é uma bandeja redonda de 40 cm de diâmetro, fabricada em polipropileno (PP) com manta antiderrapante, vendida em caixas master de 20 unidades.",
-    imagemUrl: "https://dekacron.com.br/wp-content/uploads/2025/05/s-1600-preto-01.jpg",
-    origem: IMAGEM_CATALOGO_ORGANIZADORES,
-    box: [0.04, 0.58, 0.42, 0.25]
-  },
-  {
-    id: "org-80",
+    id: "s-600",
     nome: "S-600",
-    descricao: "Modelo e Capacidade. Referência S-600, com capacidade volumétrica de 13 litros e suporte de carga de até 20 kg..",
+    descricao: "Modelo e Capacidade. Referência S-600, com capacidade volumétrica de 13 litros e suporte de carga de até 20 kg.",
     imagemUrl: "https://acdn-us.mitiendanube.com/stores/002/716/239/products/cesta-supermercado-vermelha-dekacron-f45f7c3fcf8e41c6ec17754312048686-640-0.webp",
-    origem: IMAGEM_CATALOGO_ORGANIZADORES,
-    box: [0.48, 0.54, 0.47, 0.29]
-  },
-
-  {
-    id: "org-80",
-    nome: "S-11",
-    descricao: " Conjunto de tigelas plásticas transparentes (modelos S-11, S-41 e S-61) com tampa, desenvolvidas principalmente para uso comercial e cozinhas industriais...",
-    imagemUrl: "https://dekacron.com.br/wp-content/uploads/2025/05/kit-saladeira-branca-leitosa.jpg",
     origem: IMAGEM_CATALOGO_ORGANIZADORES,
     box: [0.48, 0.54, 0.47, 0.29]
   }
@@ -113,6 +131,13 @@ const PROJETOS_OBRAS_BANNER = [
     titulo: "Balcão de Caixa e Apoio com Iluminação",
     descricao: "Acabamento funcional com iluminação embutida e módulos organizados para o fechamento de pedidos.",
     imagemUrl: "./img/img4.jpeg"
+  },
+  {
+    id: "obra-8",
+    etiqueta: "Auto Serviços & Gôndulas",
+    titulo: "Gôndulas para Salgados",
+    descricao: "Utilizada em balcões comerciais, ela serve para manter alimentos prontos aquecidos e visíveis ao público sem ressecar.",
+    imagemUrl: "./img/img-estufa-salgado.jpeg"
   }
 ];
 
@@ -145,6 +170,156 @@ function enviarWhatsApp(mensagem) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  const secaoDestaque = document.getElementById("secaoDestaque");
+  const malhaInterativa = document.querySelector(".malha-interativa");
+  const palcoLogo = document.getElementById("palcoLogo");
+  const logoStage = document.getElementById("logoRaffinoxInterativa");
+  const prefereReduzido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 0. Fundo interativo + Palco arquitetônico + Logotipo limpa e sólida
+  if (secaoDestaque && !prefereReduzido) {
+    secaoDestaque.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const rect = secaoDestaque.getBoundingClientRect();
+      const xPct = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
+      const yPct = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
+
+      secaoDestaque.style.setProperty("--mx", `${xPct}%`);
+      secaoDestaque.style.setProperty("--my", `${yPct}%`);
+
+      if (malhaInterativa) {
+        const dx = (((e.clientX - rect.left) / rect.width) - 0.5) * -12;
+        const dy = (((e.clientY - rect.top) / rect.height) - 0.5) * -12;
+        malhaInterativa.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      }
+    });
+
+    secaoDestaque.addEventListener("pointerleave", () => {
+      secaoDestaque.style.setProperty("--mx", "50%");
+      secaoDestaque.style.setProperty("--my", "45%");
+      secaoDestaque.style.setProperty("--pulso", "1");
+      if (malhaInterativa) {
+        malhaInterativa.style.transform = "translate3d(0, 0, 0)";
+      }
+    });
+
+    secaoDestaque.addEventListener("pointerdown", (e) => {
+      const rect = secaoDestaque.getBoundingClientRect();
+      const xPct = (((e.clientX - rect.left) / rect.width) * 100).toFixed(1);
+      const yPct = (((e.clientY - rect.top) / rect.height) * 100).toFixed(1);
+      secaoDestaque.style.setProperty("--mx", `${xPct}%`);
+      secaoDestaque.style.setProperty("--my", `${yPct}%`);
+      secaoDestaque.style.setProperty("--pulso", "1.12");
+      setTimeout(() => {
+        secaoDestaque.style.setProperty("--pulso", "1");
+      }, 280);
+    });
+  }
+
+  if (palcoLogo && !prefereReduzido) {
+    palcoLogo.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const rect = palcoLogo.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width - 0.5;
+      const relY = (e.clientY - rect.top) / rect.height - 0.5;
+      palcoLogo.style.setProperty("--px", `${(relX * 10).toFixed(1)}px`);
+      palcoLogo.style.setProperty("--py", `${(relY * 10).toFixed(1)}px`);
+    });
+
+    palcoLogo.addEventListener("pointerleave", () => {
+      palcoLogo.style.setProperty("--px", "0px");
+      palcoLogo.style.setProperty("--py", "0px");
+    });
+  }
+
+  if (logoStage) {
+    const montarFallback = () => {
+      logoStage.innerHTML = `
+        <div class="logo-fallback-texto">
+          ${LOGO_RAFFINOX_CONFIG.tituloPrincipal}
+          <span>${LOGO_RAFFINOX_CONFIG.subtitulo}</span>
+        </div>
+      `;
+    };
+
+    const imgLogo = new Image();
+    imgLogo.className = "logo-solida-img";
+    imgLogo.alt = "Logotipo Raffinox Representações";
+    imgLogo.onload = () => {
+      logoStage.innerHTML = "";
+      logoStage.appendChild(imgLogo);
+    };
+    imgLogo.onerror = montarFallback;
+    montarFallback();
+    imgLogo.src = LOGO_RAFFINOX_CONFIG.imagemSrc;
+
+    if (!prefereReduzido) {
+      logoStage.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const rect = logoStage.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        logoStage.style.setProperty("--ry", `${(x * 16).toFixed(1)}deg`);
+        logoStage.style.setProperty("--rx", `${(-y * 16).toFixed(1)}deg`);
+        logoStage.style.setProperty("--escala", "1.045");
+      });
+
+      logoStage.addEventListener("pointerleave", () => {
+        logoStage.style.setProperty("--ry", "0deg");
+        logoStage.style.setProperty("--rx", "0deg");
+        logoStage.style.setProperty("--escala", "1");
+      });
+    }
+
+    const acionarLogo = () => {
+      logoStage.classList.add("ativa");
+      setTimeout(() => {
+        logoStage.classList.remove("ativa");
+        enviarWhatsApp(MENSAGEM_WPP);
+      }, 200);
+    };
+
+    logoStage.addEventListener("click", acionarLogo);
+    logoStage.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        acionarLogo();
+      }
+    });
+  }
+
+  // 0.1 Chips interativos de segmentos abaixo do círculo
+  const chipsSegmento = document.querySelectorAll(".chip-segmento");
+  const textoSegmentoAtivo = document.getElementById("textoSegmentoAtivo");
+  const btnCotarSegmento = document.getElementById("btnCotarSegmento");
+  let chaveSegmentoAtual = "cozinhas";
+
+  if (chipsSegmento.length && textoSegmentoAtivo) {
+    chipsSegmento.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const chave = chip.getAttribute("data-segmento");
+        const dados = SEGMENTOS_RAFFINOX[chave];
+        if (!dados) return;
+
+        chaveSegmentoAtual = chave;
+        chipsSegmento.forEach((c) => {
+          const ativo = c === chip;
+          c.classList.toggle("ativo", ativo);
+          c.setAttribute("aria-selected", ativo ? "true" : "false");
+        });
+
+        textoSegmentoAtivo.textContent = dados.texto;
+      });
+    });
+  }
+
+  if (btnCotarSegmento) {
+    btnCotarSegmento.addEventListener("click", () => {
+      const dados = SEGMENTOS_RAFFINOX[chaveSegmentoAtual] || SEGMENTOS_RAFFINOX.cozinhas;
+      enviarWhatsApp(`Olá Rafael! Vim pela página da Raffinox e gostaria de cotar soluções na linha de *${dados.titulo}*.`);
+    });
+  }
+
   // 1. Botão E-mail Corporativo (destaque)
   const btnEmail = document.getElementById("btnEmailDestaque");
   if (btnEmail) {
@@ -299,7 +474,7 @@ document.addEventListener("DOMContentLoaded", () => {
       btnCotar.className = "btn-cotar-carrossel";
       btnCotar.textContent = "Cotar no WhatsApp";
       btnCotar.addEventListener("click", () => {
-        enviarWhatsApp(`Olá! Gostaria de cotar o organizador *${mod.nome}* (${mod.descricao}).`);
+        enviarWhatsApp(`Olá! Gostaria de cotar o item *${mod.nome}* (${mod.descricao}).`);
       });
 
       info.appendChild(contador);
@@ -545,28 +720,7 @@ document.addEventListener("DOMContentLoaded", () => {
     iniciarRotatividadeObras();
   }
 
-  // 6. Interação sutil na arte orbital ao redor da foto (parallax leve)
-  const palcoFoto = document.getElementById("palcoFoto");
-  const prefereMenosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (palcoFoto && !prefereMenosMovimento) {
-    palcoFoto.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const rect = palcoFoto.getBoundingClientRect();
-      const relX = (e.clientX - rect.left) / rect.width - 0.5;
-      const relY = (e.clientY - rect.top) / rect.height - 0.5;
-
-      palcoFoto.style.setProperty("--px", `${(relX * 14).toFixed(1)}px`);
-      palcoFoto.style.setProperty("--py", `${(relY * 14).toFixed(1)}px`);
-    });
-
-    palcoFoto.addEventListener("pointerleave", () => {
-      palcoFoto.style.setProperty("--px", "0px");
-      palcoFoto.style.setProperty("--py", "0px");
-    });
-  }
-
-  // 7. Revela os blocos com suavidade conforme entram na tela
+  // 6. Revela os blocos com suavidade conforme entram na tela
   const elementosAnimados = document.querySelectorAll("[data-animar]");
 
   function revelarVisiveis() {
