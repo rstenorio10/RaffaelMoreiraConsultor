@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rafael Moreira | Representante Comercial Dekacron</title>
+  <title>Rafael Moreira | Raffinox Representações</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,42 +14,77 @@
 <body>
 
   <main>
-    <!-- DESTAQUE: Foto livre sem moldura + arte orbital sutil ao redor -->
-    <section class="destaque">
+    <!-- APRESENTAÇÃO INICIAL: Palco interativo + Logo Raffinox sólida + Especialidades clicáveis -->
+    <section class="destaque" id="secaoDestaque">
       <div class="topo-acabamento" aria-hidden="true"></div>
-      <div class="fundo-padrao" aria-hidden="true"></div>
+      <div class="fundo-interativo" id="fundoInterativo" aria-hidden="true">
+        <span class="luz-interativa luz-vermelha"></span>
+        <span class="luz-interativa luz-preta"></span>
+        <span class="malha-interativa"></span>
+      </div>
 
       <div class="container destaque-grid">
         <div class="destaque-foto" data-animar>
-          <div class="palco-foto" id="palcoFoto">
-            <div class="arte-orbita" aria-hidden="true">
-              <span class="halo-verde"></span>
-              <span class="anel anel-externo">
-                <i class="ponto ponto-verde"></i>
-              </span>
-              <span class="anel anel-interno">
-                <i class="ponto ponto-preto"></i>
-              </span>
+          <div class="palco-logo" id="palcoLogo">
+            <!-- Moldura arquitetônica aberta atrás da logo (contida na área do círculo) -->
+            <div class="arquitetura-fundo" aria-hidden="true">
+              <span class="arco-tecnico arco-externo"></span>
+              <span class="arco-tecnico arco-interno"></span>
+              <span class="linha-eixo eixo-horizontal"></span>
+              <span class="linha-eixo eixo-vertical"></span>
+              <span class="marcador-canto canto-sup-esq"></span>
+              <span class="marcador-canto canto-inf-dir"></span>
             </div>
 
-            <img src="./img/foto-principal.png" alt="Rafael Moreira - Representante Comercial Dekacron" class="foto-livre">
+            <div
+              class="logo-solida-wrap"
+              id="logoRaffinoxInterativa"
+              role="button"
+              tabindex="0"
+              aria-label="Logo Raffinox Representações — passe o mouse para inclinar ou clique para falar no WhatsApp"
+            ></div>
+          </div>
+
+          <!-- Painel interativo de segmentos abaixo do círculo -->
+          <div class="painel-segmentos" id="painelSegmentos" aria-label="Segmentos atendidos pela Raffinox">
+            <div class="segmentos-chips" role="tablist">
+              <button type="button" class="chip-segmento ativo" data-segmento="cozinhas" role="tab" aria-selected="true">
+                Cozinhas Industriais
+              </button>
+              <button type="button" class="chip-segmento" data-segmento="vitrines" role="tab" aria-selected="false">
+                Vitrines &amp; Estufas
+              </button>
+              <button type="button" class="chip-segmento" data-segmento="inox" role="tab" aria-selected="false">
+                Inox &amp; Cubas GN
+              </button>
+              <button type="button" class="chip-segmento" data-segmento="dekacron" role="tab" aria-selected="false">
+                Linha Dekacron
+              </button>
+            </div>
+
+            <div class="segmento-visor" id="visorSegmento">
+              <p id="textoSegmentoAtivo">
+                Projetos completos, cocção, fornos combinados e fluxo operacional sob medida.
+              </p>
+              
+            </div>
           </div>
 
           <div class="assinatura-foto">
             <strong>Rafael Moreira</strong>
-            <span>Consultor de Projetos <br> Equipamentos de cuzinha indústrial</span>
+            <span>Consultor de Projetos • Equipamentos de Cozinha Industrial</span>
           </div>
         </div>
 
         <div class="destaque-conteudo" data-animar>
-          <span class="selo-topo">Representante Comercial </br> Consultor de Projetos</span>
+          <span class="selo-topo">Raffinox Representações • Soluções Industriais</span>
 
           <h1>
             Atendimento comercial <span class="destaque-texto">direto com você</span> para sua empresa.
           </h1>
 
           <p class="descricao-acao">
-            Atuo como representante comercial, conectando lojistas, redes e empresas às soluções plásticas da marca com agilidade, clareza na negociação e foco em gerar bons negócios.
+            Atuo como representante comercial da <strong>Raffinox</strong> e da linha <strong>Dekacron</strong>, conectando lojistas, redes e empresas às soluções para cozinhas e pontos de venda com agilidade, clareza na negociação e foco em gerar bons negócios.
           </p>
 
           <div class="acao-area">
@@ -76,7 +111,7 @@
           </div>
 
           <p class="sobre-texto">
-            Sou <strong>Rafael Moreira</strong>, representante comercial dedicado ao atendimento próximo e objetivo da linha <strong>Dekacron</strong>. Trabalho para facilitar o contato comercial, entender a necessidade de cada cliente e encaminhar soluções práticas e confiáveis.
+            Focada em oferecer diversas soluções, a <strong>RAFFINOX</strong> nasce com o intuito de apresentar soluções personalizadas e atender às necessidades de suas operações e aos fluxos de trabalho dentro de sua cozinha. Representamos algumas empresas nos seguintes setores: <strong>Equipamentos de inox para cozinhas industriais, vitrines e estufas, máquinas extratoras de suco de laranja, fornos combinados, projetos de cozinhas e restaurantes, GN's de inox, caixas plásticas e bandejas para alimentos e Dekacron.</strong> Trabalhamos para facilitar o contato comercial, entender as necessidades de cada cliente e encaminhar soluções práticas e confiáveis.
           </p>
         </div>
       </div>
@@ -86,7 +121,7 @@
     <section class="produtos" id="produtos">
       <div class="container">
         <div class="produtos-topo" data-animar>
-          <span class="selo-topo">Organizadores • BPA Free</span>
+          <span class="selo-topo">Organizadores • BPA Free • Inox</span>
           <h2>Produtos</h2>
           <p>Os modelos avançam automaticamente a cada 3 segundos ou podem ser navegados manualmente.</p>
         </div>
@@ -95,19 +130,19 @@
       </div>
     </section>
 
-    <!-- NOSSOS CLIENTES: 1 linha com 4 cards + setas para deslizar para o lado -->
+    <!-- PROJETOS E OBRAS: Banner rotativo padronizado -->
     <section class="marcas" id="clientes">
       <div class="container">
         <div class="marcas-topo-linha" data-animar>
           <div class="marcas-topo">
             <span class="selo-topo">Parcerias &amp; Atendimento</span>
-            <h2>Porjetos e Obras </h2>
+            <h2>Projetos e Obras</h2>
             <p>Alguns de nossos projetos e obras, nossa parceria e compromisso com o cliente.</p>
           </div>
 
           <div class="clientes-setas">
-            <button type="button" class="btn-seta-clientes" id="btnClientesAnterior" aria-label="Clientes anteriores">←</button>
-            <button type="button" class="btn-seta-clientes" id="btnClientesProximo" aria-label="Próximos clientes">→</button>
+            <button type="button" class="btn-seta-clientes" id="btnClientesAnterior" aria-label="Projeto anterior">←</button>
+            <button type="button" class="btn-seta-clientes" id="btnClientesProximo" aria-label="Próximo projeto">→</button>
           </div>
         </div>
 
@@ -177,7 +212,7 @@
             </span>
             <div class="contato-info">
               <strong>WhatsApp</strong>
-              <span id="textoWppContato"> 11 95640-5850</span>
+              <span id="textoWppContato">11 95640-5850</span>
             </div>
             <span class="contato-seta" aria-hidden="true">→</span>
           </a>
